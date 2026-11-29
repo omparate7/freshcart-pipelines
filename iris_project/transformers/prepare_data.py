@@ -4,10 +4,24 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 if 'transformer' not in globals():
-    from mage_ai.data_preparation.decorators import transformer
+    try:
+        from mage_ai.data_preparation.decorators import transformer
+    except ModuleNotFoundError as error:
+        if error.name != 'mage_ai':
+            raise
+
+        def transformer(func):
+            return func
 
 if 'test' not in globals():
-    from mage_ai.data_preparation.decorators import test
+    try:
+        from mage_ai.data_preparation.decorators import test
+    except ModuleNotFoundError as error:
+        if error.name != 'mage_ai':
+            raise
+
+        def test(func):
+            return func
 
 
 @transformer
